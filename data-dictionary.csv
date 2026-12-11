@@ -1,0 +1,20 @@
+Field_Name,Data_Type,Business_Definition,Authoritative_Source,Example_Classification,Business_Rule,Governance_Note
+Employee_Legal_Name,Text,Full legal name recorded for an employee,HRIS,Sensitive,Required for active employee records,Do not use as a unique key
+Government_ID_Number,String,Government-issued identifier used for approved employment/tax purposes,Approved HR/payroll platform,Restricted,Required only where legally required,Store masked where feasible; never expose in public examples
+Employee_Date_of_Birth,Date,Employee date of birth,HRIS,Sensitive,Valid date; access restricted,Avoid use unless business purpose requires it
+Employee_Compensation,Decimal + currency,Approved employee remuneration amount,HRIS/payroll,Sensitive,Non-negative; currency code required,Limit access to authorised roles
+Client_Legal_Name,Text,Name associated with an individual client,CRM,Confidential,Required for applicable individual client records,Linkage with account data increases sensitivity
+Client_Account_Number,String,Unique identifier for a client account,Portfolio platform,Sensitive,Unique within defined account scope,Mask in reports and test data
+Client_Portfolio_Valuation,Decimal + currency + as-of date,Value of assets in a client portfolio at a defined time,Portfolio platform,Confidential,Currency and as-of date required,Protect confidentiality and integrity
+Client_Risk_Profile,Enumerated / structured,"Client objectives, risk tolerance and investment constraints",CRM,Sensitive,Must be supported by approved assessment,Use only for approved suitability purposes
+Legal_Matter_Reference,String,Unique identifier for a legal matter,Matter platform,Confidential,Unique and non-null,Matter existence may itself be confidential
+Regulatory_Filing_Status,Enumerated,Current state of a regulatory filing,Compliance platform,Confidential,Must map to approved status values,Retain timestamp and evidence reference
+Client_Due_Diligence_Outcome,Enumerated / structured,Outcome of an approved client due diligence review,Compliance platform,Sensitive,Must map to approved outcomes,Access restricted to authorised compliance personnel
+Institutional_Client_ID,String,Unique reference for an institutional client,Reference data platform,Confidential,Unique and non-null,Assess linkability to individuals
+Trade_Order_Reference,String,Unique reference for an order or trade instruction,Order management system,Confidential,Unique within trading platform,Protect integrity and auditability
+General_Ledger_Account_Code,String,Code identifying a general ledger account,ERP,Internal,Must exist in approved chart of accounts,Controlled reference data
+Bank_Account_Details,Structured,Bank account number and associated payment coordinates,Treasury platform,Sensitive,Format and beneficiary validation required,Never expose unmasked in public reports
+User_Account_Identifier,String,Unique enterprise identity or account reference,Identity platform,Confidential,Unique within identity tenant,Treat as personal when linked to a person
+Authentication_Secret,Secret,"Credential, token secret or private key used to authenticate",Secrets vault,Restricted,Never store in plain text,"Do not place in GitHub, tickets or logs"
+Security_Incident_ID,String,Unique reference assigned to a security incident,Incident platform,Confidential,Unique and non-null,Incident details may reveal security posture
+Privileged_Access_Assignment,Identity + role + scope,Record of privileged access granted to an identity,Identity governance platform,Sensitive,Must map to approved role and valid identity,Review frequently; log changes
